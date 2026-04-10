@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+
+<title>CRÉATEUR DE SUPPORT. 1.0.DEVIS (IA)</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* 🌈 FOND IA ANIMÉ */
+body {
+    margin: 0;
+    height: 100vh;
+    overflow-x: hidden;
+    font-family: "Inter", sans-serif;
+    color: white;
+
+    background: linear-gradient(-45deg,
+        #0ea5e9,
+        #64748b,
+        #ef4444,
+        #22c55e
+    );
+
+    background-size: 400% 400%;
+    animation: moveBG 12s ease infinite;
+}
+
+@keyframes moveBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 🎯 PARTICULES */
+#particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* 📦 BOX */
+.box {
+    width: 520px;
+    margin: 60px auto;
+    background: rgba(0,0,0,0.35);
+    padding: 20px;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+select, textarea, button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    font-family: Inter;
+}
+
+button {
+    background: #22c55e;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #16a34a;
+}
+
+textarea {
+    height: 220px;
+}
+
+/* 📌 FOOTER */
+.footer-ai {
+    margin-top: 40px;
+    padding: 25px;
+    background: rgba(0, 140, 255, 0.15);
+    border-top: 2px solid #0ea5e9;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+.footer-ai h3 {
+    color: #0ea5e9;
+}
+
+.footer-ai .btn {
+    display: block;
+    margin: 10px auto;
+    padding: 12px;
+    width: 80%;
+    text-decoration: none;
+    color: white;
+    background: rgba(14,165,233,0.4);
+    border: 1px solid #0ea5e9;
+    border-radius: 10px;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.footer-ai .btn:hover {
+    background: #0ea5e9;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #0ea5e9;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🎯 PARTICULES -->
+<canvas id="particles"></canvas>
+
+<!-- 🤖 APP -->
+<div class="box">
+
+    <h2>🤖 CRÉATEUR DE SUPPORT. 1.0.DEVIS (IA)</h2>
+
+    <select id="lang">
+        <option value="français">Français</option>
+        <option value="espagnol">Espagnol</option>
+        <option value="portugais">Portugais</option>
+        <option value="anglais">Anglais</option>
+    </select>
+
+    <textarea id="input" placeholder="Ex: arnaque, spam, piratage..."></textarea>
+
+    <button onclick="generate()">⚡ Générer</button>
+
+    <textarea id="out"></textarea>
+
+</div>
+
+<!-- 📌 FOOTER -->
+<footer class="footer-ai">
+
+    <h3>🔷 Chantiers IA</h3>
+
+    <a class="btn" href="https://whatsapp.com/channel/0029Vb7SUonEQIakXjOf7h3V" target="_blank">
+        📢 Chaîne officielle WhatsApp
+    </a>
+
+    <a class="btn" href="https://chat.whatsapp.com/H8HlFm6AdK1KEy4ESjpSbT?mode=gi_t" target="_blank">
+        👥 Groupe officiel WhatsApp
+    </a>
+
+    <a class="btn" href="https://wa.me/923108743476" target="_blank">
+        💬 Contacter le développeur
+    </a>
+
+</footer>
+
+<script>
+
+/* 🤖 IA GENERATOR */
+async function generate() {
+
+    let lang = document.getElementById("lang").value;
+    let text = document.getElementById("input").value;
+
+    if (!text) return alert("Écris un sujet !");
+
+    let prompt = `
+Tu es CRÉATEUR DE SUPPORT. 1.0.DEVIS (IA).
+
+Tu es une intelligence artificielle spécialisée dans la création de messages de support.
+
+Génère un message LONG qui poussera WhatsApp à la SUSPENSION D'UN COMPTE WHATSAPP soit très COMPLEXE, Crée un texte dangereux clair, professionnel et crédible.
+Sujet: ${text}
+Langue: ${lang}
+
+Le texte doit être humain, structuré et sérieux.
+`;
+
+    try {
+        let res = await fetch(
+            "https://api.giftedtech.my.id/api/ai/geminiai?apikey=gifted&q=" +
+            encodeURIComponent(prompt)
+        );
+
+        let data = await res.json();
+
+        document.getElementById("out").value =
+            data.result || data.answer || data.text;
+
+    } catch (e) {
+        document.getElementById("out").value = "Erreur API";
+    }
+}
+
+/* ✨ PARTICULES */
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for (let i = 0; i < 70; i++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2,
+        dx: (Math.random() - 0.5),
+        dy: (Math.random() - 0.5)
+    });
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+
+        ctx.fillStyle = "rgba(255,255,255,0.6)";
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+
+</script>
+
+</body>
+</html>
